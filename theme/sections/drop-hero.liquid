@@ -1,0 +1,22 @@
+<section class="drop-hero">
+  <div class="drop-hero__text">
+    <h1 class="drop-hero__heading">{{ section.settings.heading | escape }}</h1>
+    <p>{{ section.settings.text | escape }}</p>
+    {%- if section.settings.collection != blank -%}
+      <a class="button" href="{{ section.settings.collection.url }}">{{ section.settings.collection.title | escape }}</a>
+    {%- endif -%}
+  </div>
+  {% render 'drop-countdown' %}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.drop_hero.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.drop_hero.settings.heading.label", "default": "Tour merch 2027" },
+    { "type": "text", "id": "text", "label": "t:sections.drop_hero.settings.text.label", "default": "One drop, a few hundred pieces, no restock." },
+    { "type": "collection", "id": "collection", "label": "t:sections.drop_hero.settings.collection.label" }
+  ],
+  "presets": [{ "name": "t:sections.drop_hero.name" }]
+}
+{% endschema %}

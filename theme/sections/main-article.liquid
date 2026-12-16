@@ -1,0 +1,12 @@
+<article class="page">
+  <h1>{{ article.title | escape }}</h1>
+  <div class="rte">{{ article.content }}</div>
+  <a href="{{ blog.url }}">{{ 'blogs.back' | t }}</a>
+</article>
+
+{% schema %}
+{
+  "name": "t:sections.main_article.name",
+  "settings": []
+}
+{% endschema %}

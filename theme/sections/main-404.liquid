@@ -1,0 +1,12 @@
+<section class="page">
+  <h1>{{ 'not_found.title' | t }}</h1>
+  <p>{{ 'not_found.text' | t }}</p>
+  <a class="button" href="{{ routes.root_url }}">{{ 'general.home' | t }}</a>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_404.name",
+  "settings": []
+}
+{% endschema %}

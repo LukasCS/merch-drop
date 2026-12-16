@@ -1,0 +1,22 @@
+<header class="site-header">
+  <a class="site-header__brand" href="{{ routes.root_url }}">{{ shop.name | escape }}</a>
+  <nav class="site-header__nav" aria-label="Main">
+    {%- for link in section.settings.menu.links -%}
+      <a href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+    {%- endfor -%}
+  </nav>
+  <a class="site-header__cart" href="{{ routes.cart_url }}">
+    {% render 'icon-cart' %}
+    <span class="visually-hidden">{{ 'general.cart' | t }}</span>
+    <span class="cart-count" data-cart-count>{{ cart.item_count }}</span>
+  </a>
+</header>
+
+{% schema %}
+{
+  "name": "t:sections.header.name",
+  "settings": [
+    { "type": "link_list", "id": "menu", "label": "t:sections.header.settings.menu.label", "default": "main-menu" }
+  ]
+}
+{% endschema %}

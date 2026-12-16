@@ -1,0 +1,18 @@
+{%- comment -%} Accepts: product {%- endcomment -%}
+<article class="card">
+  <a class="card__link" href="{{ product.url }}">
+    {%- if product.featured_image -%}
+      {{ product.featured_image | image_url: width: 600 | image_tag: loading: 'lazy', class: 'card__image', alt: product.featured_image.alt }}
+    {%- endif -%}
+    <h3 class="card__title">{{ product.title | escape }}</h3>
+  </a>
+  <p class="card__meta">
+    {% render 'price', product: product %}
+    {%- unless product.available -%}
+      <span class="badge">{{ 'products.sold_out' | t }}</span>
+    {%- endunless -%}
+    {%- if product.tags contains settings.drop_tag -%}
+      <span class="badge badge--drop">{{ 'products.part_of_drop' | t }}</span>
+    {%- endif -%}
+  </p>
+</article>

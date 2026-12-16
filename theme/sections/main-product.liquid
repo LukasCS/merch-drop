@@ -1,0 +1,65 @@
+{%- assign in_drop = false -%}
+{%- if product.tags contains settings.drop_tag -%}
+  {%- assign in_drop = true -%}
+{%- endif -%}
+{%- assign drop_at = shop.metafields.merch_drop.drop_at.value | date: '%s' -%}
+<section class="product">
+  <div class="product__media">
+    {%- for image in product.images -%}
+      {{ image | image_url: width: 900 | image_tag: class: 'product__image', alt: image.alt }}
+    {%- endfor -%}
+  </div>
+  <div class="product__info">
+    <h1>{{ product.title | escape }}</h1>
+    <p class="product__price">{% render 'price', product: product %}</p>
+    {%- if in_drop -%}
+      {% render 'drop-countdown' %}
+    {%- endif -%}
+    {% form 'product', product, class: 'product-form', data-product-form: '' %}
+      {%- if product.has_only_default_variant -%}
+        <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+      {%- else -%}
+        <fieldset class="sizes">
+          <legend>{{ 'products.size' | t }}</legend>
+          {%- for variant in product.variants -%}
+            <label class="size{% unless variant.available %} size--sold-out{% endunless %}">
+              <input
+                type="radio"
+                name="id"
+                value="{{ variant.id }}"
+                {% if variant == product.selected_or_first_available_variant %}checked{% endif %}
+                {% unless variant.available %}disabled{% endunless %}
+              >
+              <span>{{ variant.title | escape }}</span>
+            </label>
+          {%- endfor -%}
+        </fieldset>
+      {%- endif -%}
+      <label class="quantity">
+        {{ 'products.quantity' | t }}
+        <input type="number" name="quantity" value="1" min="1" max="4">
+      </label>
+      <button
+        type="submit"
+        name="add"
+        class="button button--wide"
+        data-add-button
+        data-label-ready="{{ 'products.add_to_cart' | t | escape }}"
+        data-label-locked="{{ 'drop.locked' | t | escape }}"
+        data-label-added="{{ 'products.added' | t | escape }}"
+        {% if in_drop %}data-drop-gate data-drop-at="{{ drop_at }}"{% endif %}
+        {% unless product.available %}disabled{% endunless %}
+      >
+        {%- if product.available -%}{{ 'products.add_to_cart' | t }}{%- else -%}{{ 'products.sold_out' | t }}{%- endif -%}
+      </button>
+    {% endform %}
+    <div class="product__description">{{ product.description }}</div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_product.name",
+  "settings": []
+}
+{% endschema %}

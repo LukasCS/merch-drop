@@ -1,0 +1,30 @@
+<section class="page">
+  <h1>{{ 'search.title' | t }}</h1>
+  <form action="{{ routes.search_url }}" method="get" role="search">
+    <input type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'search.placeholder' | t }}" aria-label="{{ 'search.placeholder' | t }}">
+    <button type="submit" class="button">{{ 'search.submit' | t }}</button>
+  </form>
+  {%- if search.performed -%}
+    <h2>{{ 'search.results' | t: terms: search.terms }}</h2>
+    {%- if search.results_count > 0 -%}
+      <div class="grid">
+        {%- for item in search.results -%}
+          {%- if item.object_type == 'product' -%}
+            {% render 'product-card', product: item %}
+          {%- else -%}
+            <p><a href="{{ item.url }}">{{ item.title | escape }}</a></p>
+          {%- endif -%}
+        {%- endfor -%}
+      </div>
+    {%- else -%}
+      <p>{{ 'search.none' | t }}</p>
+    {%- endif -%}
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_search.name",
+  "settings": []
+}
+{% endschema %}

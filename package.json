@@ -1,0 +1,14 @@
+{
+  "name": "merch-drop",
+  "private": true,
+  "type": "module",
+  "description": "A Shopify theme and a countdown app for a merch drop, with invented products. Development store only.",
+  "devDependencies": {
+    "@shopify/admin-api-client": "2.0.1",
+    "@shopify/cli": "5.2.6",
+    "@shopify/theme-check-node": "4.2.0",
+    "graphql": "16.15.0",
+    "liquidjs": "10.31.0",
+    "playwright": "1.66.0"
+  }
+}

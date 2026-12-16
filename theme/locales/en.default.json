@@ -1,0 +1,67 @@
+{
+  "general": {
+    "skip_to_content": "Skip to content",
+    "cart": "Cart",
+    "home": "Home",
+    "shop_all": "Shop all"
+  },
+  "drop": {
+    "drops_in": "Drops in",
+    "live": "The drop is live",
+    "not_set": "Drop date coming soon",
+    "locked": "Not yet",
+    "days": "d",
+    "hours": "h",
+    "minutes": "m",
+    "seconds": "s"
+  },
+  "products": {
+    "add_to_cart": "Add to cart",
+    "sold_out": "Sold out",
+    "size": "Size",
+    "quantity": "Quantity",
+    "added": "Added to your cart",
+    "part_of_drop": "Part of the drop"
+  },
+  "cart": {
+    "title": "Your cart",
+    "empty": "Your cart is empty.",
+    "continue": "Continue shopping",
+    "subtotal": "Subtotal",
+    "checkout": "Check out",
+    "remove": "Remove",
+    "item": "Item",
+    "price": "Price",
+    "quantity": "Quantity",
+    "total": "Total"
+  },
+  "collections": {
+    "empty": "No products in this collection yet.",
+    "all": "Collections"
+  },
+  "search": {
+    "title": "Search",
+    "placeholder": "Search the store",
+    "submit": "Search",
+    "results": "Results for \"{{ terms }}\"",
+    "none": "Nothing found."
+  },
+  "blogs": {
+    "read_more": "Read more",
+    "back": "Back to the news"
+  },
+  "not_found": {
+    "title": "Page not found",
+    "text": "This page does not exist."
+  },
+  "password": {
+    "title": "Opening soon",
+    "enter": "Enter",
+    "label": "Password"
+  },
+  "gift_card": {
+    "title": "Your gift card",
+    "code": "Code",
+    "balance": "Balance"
+  }
+}

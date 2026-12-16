@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+    {%- if page_description -%}
+      <meta name="description" content="{{ page_description | escape }}">
+    {%- endif -%}
+    {{ 'base.css' | asset_url | stylesheet_tag }}
+    <style>
+      :root {
+        --color-ink: {{ settings.color_ink }};
+        --color-paper: {{ settings.color_paper }};
+        --color-accent: {{ settings.color_accent }};
+      }
+    </style>
+    <script>
+      window.merchDropRoutes = {
+        cart_add_url: {{ routes.cart_add_url | json }},
+        cart_change_url: {{ routes.cart_change_url | json }},
+        cart_url: {{ routes.cart_url | json }}
+      };
+    </script>
+    <script src="{{ 'drop.js' | asset_url }}" defer="defer"></script>
+    <script src="{{ 'cart.js' | asset_url }}" defer="defer"></script>
+    {{ content_for_header }}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{{ 'general.skip_to_content' | t }}</a>
+    {% sections 'header-group' %}
+    <main id="main" tabindex="-1">
+      {{ content_for_layout }}
+    </main>
+    {% sections 'footer-group' %}
+    <div class="cart-note" data-cart-note role="status" aria-live="polite" hidden></div>
+  </body>
+</html>

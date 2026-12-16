@@ -1,0 +1,15 @@
+<section class="collection">
+  <h1>{{ 'collections.all' | t }}</h1>
+  <ul class="collection-list">
+    {%- for collection in collections -%}
+      <li><a href="{{ collection.url }}">{{ collection.title | escape }}</a> ({{ collection.products_count }})</li>
+    {%- endfor -%}
+  </ul>
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_list_collections.name",
+  "settings": []
+}
+{% endschema %}

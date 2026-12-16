@@ -1,0 +1,58 @@
+{
+  "note": "Invented products for an invented band, Ninefold Comet. Prices in USD.",
+  "vendor": "Ninefold Comet",
+  "products": [
+    {
+      "handle": "comet-tail-tee", "title": "Comet Tail Tee", "productType": "T-shirt", "tags": ["drop", "apparel"],
+      "descriptionHtml": "<p>Heavy cotton tee with the comet tail printed across the back. Tour dates on the sleeve.</p>",
+      "image": "comet-tail-tee", "imageAlt": "Navy tee with an orange comet across the chest",
+      "options": ["Size"],
+      "variants": [
+        { "title": "S", "price": "28.00", "sku": "NC-TEE-S", "inventory": 40 },
+        { "title": "M", "price": "28.00", "sku": "NC-TEE-M", "inventory": 60 },
+        { "title": "L", "price": "28.00", "sku": "NC-TEE-L", "inventory": 60 },
+        { "title": "XL", "price": "28.00", "sku": "NC-TEE-XL", "inventory": 30 }
+      ]
+    },
+    {
+      "handle": "night-shift-hoodie", "title": "Night Shift Hoodie", "productType": "Hoodie", "tags": ["drop", "apparel"],
+      "descriptionHtml": "<p>Brushed fleece hoodie in deep navy, with a small comet over the heart.</p>",
+      "image": "night-shift-hoodie", "imageAlt": "Dark hoodie with a small orange comet on the chest",
+      "options": ["Size"],
+      "variants": [
+        { "title": "S", "price": "58.00", "sku": "NC-HOOD-S", "inventory": 20 },
+        { "title": "M", "price": "58.00", "sku": "NC-HOOD-M", "inventory": 25 },
+        { "title": "L", "price": "58.00", "sku": "NC-HOOD-L", "inventory": 25 },
+        { "title": "XL", "price": "58.00", "sku": "NC-HOOD-XL", "inventory": 0 }
+      ]
+    },
+    {
+      "handle": "orbit-cap", "title": "Orbit Cap", "productType": "Cap", "tags": ["drop", "accessories"],
+      "descriptionHtml": "<p>Six-panel cap with an embroidered orbit ring. One size, adjustable strap.</p>",
+      "image": "orbit-cap", "imageAlt": "Cream cap with an orange orbit ring",
+      "options": [], "variants": [{ "title": "Default Title", "price": "24.00", "sku": "NC-CAP", "inventory": 50 }]
+    },
+    {
+      "handle": "tour-poster-2027", "title": "Tour Poster 2027", "productType": "Poster", "tags": ["drop", "print"],
+      "descriptionHtml": "<p>Screen-printed poster, 45 by 60 cm, numbered. 200 made.</p>",
+      "image": "tour-poster-2027", "imageAlt": "Poster with a comet over a row of city lights",
+      "options": [], "variants": [{ "title": "Default Title", "price": "18.00", "sku": "NC-POSTER-27", "inventory": 200 }]
+    },
+    {
+      "handle": "sticker-pack", "title": "Sticker Pack", "productType": "Stickers", "tags": ["always", "print"],
+      "descriptionHtml": "<p>Five vinyl stickers: comet, orbit ring, logo, tour bus and a tiny moon.</p>",
+      "image": "sticker-pack", "imageAlt": "Five round stickers with space shapes",
+      "options": [], "variants": [{ "title": "Default Title", "price": "8.00", "sku": "NC-STICK", "inventory": 500 }]
+    },
+    {
+      "handle": "ninefold-pin", "title": "Ninefold Pin", "productType": "Pin", "tags": ["always", "accessories"],
+      "descriptionHtml": "<p>Hard enamel pin with the nine-point star, 30 mm.</p>",
+      "image": "ninefold-pin", "imageAlt": "Gold enamel pin shaped like a nine-point star",
+      "options": [], "variants": [{ "title": "Default Title", "price": "12.00", "sku": "NC-PIN", "inventory": 300 }]
+    }
+  ],
+  "collections": [
+    { "handle": "drop", "title": "Tour drop 2027", "rule": { "column": "TAG", "relation": "EQUALS", "condition": "drop" } },
+    { "handle": "always-in-stock", "title": "Always in stock", "rule": { "column": "TAG", "relation": "EQUALS", "condition": "always" } }
+  ]
+}

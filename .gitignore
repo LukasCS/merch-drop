@@ -1,0 +1,5 @@
+node_modules/
+dist/
+app/.shopify/
+app/package-lock.json
+test-results/

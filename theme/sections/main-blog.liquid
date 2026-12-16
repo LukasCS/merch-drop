@@ -1,0 +1,19 @@
+<section class="page">
+  <h1>{{ blog.title | escape }}</h1>
+  {%- paginate blog.articles by 10 -%}
+    {%- for article in blog.articles -%}
+      <article>
+        <h2><a href="{{ article.url }}">{{ article.title | escape }}</a></h2>
+        <p>{{ article.excerpt_or_content | strip_html | truncatewords: 40 }}</p>
+        <a href="{{ article.url }}">{{ 'blogs.read_more' | t }}</a>
+      </article>
+    {%- endfor -%}
+  {%- endpaginate -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.main_blog.name",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,49 @@
+{
+  "settings_schema": {
+    "colors": {
+      "name": "Colors",
+      "settings": {
+        "ink": { "label": "Ink" },
+        "paper": { "label": "Paper" },
+        "accent": { "label": "Accent" }
+      }
+    },
+    "drop": {
+      "name": "Drop",
+      "settings": {
+        "info": { "content": "The drop time comes from the Merch Drop app (shop metafield merch_drop.drop_at). Products with the tag below are locked until then." },
+        "drop_tag": { "label": "Tag of products in the drop" }
+      }
+    }
+  },
+  "sections": {
+    "header": { "name": "Header", "settings": { "menu": { "label": "Menu" } } },
+    "footer": { "name": "Footer", "settings": { "text": { "label": "Text" } } },
+    "drop_hero": {
+      "name": "Drop countdown",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "text": { "label": "Text" },
+        "collection": { "label": "Collection of the drop" }
+      }
+    },
+    "featured_collection": {
+      "name": "Featured collection",
+      "settings": {
+        "heading": { "label": "Heading" },
+        "collection": { "label": "Collection" },
+        "limit": { "label": "Products to show" }
+      }
+    },
+    "main_product": { "name": "Product" },
+    "main_collection": { "name": "Collection" },
+    "main_list_collections": { "name": "Collections list" },
+    "main_cart": { "name": "Cart" },
+    "main_page": { "name": "Page" },
+    "main_404": { "name": "Page not found" },
+    "main_search": { "name": "Search" },
+    "main_blog": { "name": "Blog" },
+    "main_article": { "name": "Article" },
+    "main_password": { "name": "Password" }
+  }
+}

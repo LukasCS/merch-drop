@@ -1,0 +1,23 @@
+{%- comment -%}
+  The countdown to the drop. The drop time is the shop metafield merch_drop.drop_at (type date_time),
+  which the Merch Drop app sets. assets/drop.js updates the numbers every second.
+  Accepts: heading (string, optional)
+{%- endcomment -%}
+{%- assign drop_at = shop.metafields.merch_drop.drop_at.value | date: '%s' -%}
+<div
+  class="drop-countdown"
+  data-drop-countdown
+  data-drop-at="{{ drop_at }}"
+  data-text-before="{{ 'drop.drops_in' | t | escape }}"
+  data-text-live="{{ 'drop.live' | t | escape }}"
+  data-text-unset="{{ 'drop.not_set' | t | escape }}"
+  data-units="{{ 'drop.days' | t }},{{ 'drop.hours' | t }},{{ 'drop.minutes' | t }},{{ 'drop.seconds' | t }}"
+>
+  {%- if heading != blank -%}
+    <h2 class="drop-countdown__heading">{{ heading | escape }}</h2>
+  {%- endif -%}
+  <p class="drop-countdown__label" data-drop-label>
+    {%- if drop_at != blank -%}{{ 'drop.drops_in' | t }}{%- else -%}{{ 'drop.not_set' | t }}{%- endif -%}
+  </p>
+  <p class="drop-countdown__time" data-drop-time></p>
+</div>

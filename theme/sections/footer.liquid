@@ -1,0 +1,13 @@
+<footer class="site-footer">
+  <p>{{ section.settings.text | escape }}</p>
+  <p>&copy; {{ 'now' | date: '%Y' }} {{ shop.name | escape }}</p>
+</footer>
+
+{% schema %}
+{
+  "name": "t:sections.footer.name",
+  "settings": [
+    { "type": "text", "id": "text", "label": "t:sections.footer.settings.text.label", "default": "Ninefold Comet is an invented band. Every product here is invented too." }
+  ]
+}
+{% endschema %}

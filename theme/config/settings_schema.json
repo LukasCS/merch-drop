@@ -1,0 +1,28 @@
+[
+  {
+    "name": "theme_info",
+    "theme_name": "Merch Drop",
+    "theme_version": "1.0.0",
+    "theme_author": "LukasCS",
+    "theme_documentation_url": "https://lukascs.github.io/merch-drop/",
+    "theme_support_url": "https://lukascs.github.io/merch-drop/"
+  },
+  {
+    "name": "t:settings_schema.colors.name",
+    "settings": [
+      { "type": "color", "id": "color_ink", "label": "t:settings_schema.colors.settings.ink.label", "default": "#141a2e" },
+      { "type": "color", "id": "color_paper", "label": "t:settings_schema.colors.settings.paper.label", "default": "#f6f1e7" },
+      { "type": "color", "id": "color_accent", "label": "t:settings_schema.colors.settings.accent.label", "default": "#e8572a" }
+    ]
+  },
+  {
+    "name": "t:settings_schema.drop.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.drop.settings.info.content"
+      },
+      { "type": "text", "id": "drop_tag", "label": "t:settings_schema.drop.settings.drop_tag.label", "default": "drop" }
+    ]
+  }
+]

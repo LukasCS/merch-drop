@@ -1,0 +1,8 @@
+{
+  "sections": {
+    "hero": { "type": "drop-hero", "settings": { "heading": "Tour merch 2027", "text": "One drop, a few hundred pieces, no restock.", "collection": "drop" } },
+    "featured": { "type": "featured-collection", "settings": { "heading": "The drop", "collection": "drop", "limit": 8 } },
+    "always": { "type": "featured-collection", "settings": { "heading": "Always in stock", "collection": "always-in-stock", "limit": 8 } }
+  },
+  "order": ["hero", "featured", "always"]
+}

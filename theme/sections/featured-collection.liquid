@@ -1,0 +1,25 @@
+<section class="featured">
+  <h2>{{ section.settings.heading | escape }}</h2>
+  {%- assign collection = section.settings.collection -%}
+  {%- if collection != blank and collection.products_count > 0 -%}
+    <div class="grid">
+      {%- for product in collection.products limit: section.settings.limit -%}
+        {% render 'product-card', product: product %}
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <p>{{ 'collections.empty' | t }}</p>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "t:sections.featured_collection.name",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "t:sections.featured_collection.settings.heading.label", "default": "The drop" },
+    { "type": "collection", "id": "collection", "label": "t:sections.featured_collection.settings.collection.label" },
+    { "type": "range", "id": "limit", "label": "t:sections.featured_collection.settings.limit.label", "min": 2, "max": 12, "step": 1, "default": 8 }
+  ],
+  "presets": [{ "name": "t:sections.featured_collection.name" }]
+}
+{% endschema %}
