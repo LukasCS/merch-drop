@@ -3,6 +3,13 @@
   "private": true,
   "type": "module",
   "description": "A Shopify theme and a countdown app for a merch drop, with invented products. Development store only.",
+  "scripts": {
+    "check": "python3 tools/see_it_run.py",
+    "prove": "python3 tools/prove.py",
+    "preview": "node tools/render_store.mjs",
+    "shots": "node tools/shots.mjs",
+    "test": "npm test --prefix app"
+  },
   "devDependencies": {
     "@shopify/admin-api-client": "2.0.1",
     "@shopify/cli": "5.2.6",

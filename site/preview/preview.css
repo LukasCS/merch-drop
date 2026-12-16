@@ -1,0 +1,7 @@
+/* Local preview only: the bar that says this is not the store, and its drop-time buttons. */
+.preview-bar { background: #fff8d6; color: #2b2410; border-bottom: 2px dashed #8a6d00; padding: 8px 20px; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px 24px; align-items: center; justify-content: space-between; }
+.preview-bar p { margin: 0; }
+.preview-bar a { color: #2b2410; }
+.preview-bar__controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.preview-bar button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #8a6d00; background: #fff; color: #2b2410; border-radius: 6px; cursor: pointer; }
+.preview-bar button:focus-visible { outline: 3px solid #8a6d00; outline-offset: 1px; }

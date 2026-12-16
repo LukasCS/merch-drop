@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Merch Drop: about this project</title>
+<link href="assets/base.css" rel="stylesheet" type="text/css" media="all" />
+<link href="preview/preview.css" rel="stylesheet" type="text/css" media="all" />
+</head>
+<body>
+<div class="preview-bar"><p class="preview-bar__label"><strong>Local preview</strong>: these pages are rendered from the theme's files with LiquidJS, not by Shopify. <a href="index.html">Open the store preview</a></p></div>
+<main>
+<section class="page">
+<h1>Merch Drop</h1>
+<p>A Shopify theme and a small app for a limited merch drop. The band, Ninefold Comet, and its six products are invented.</p>
+<h2>What it does</h2>
+<ul>
+<li>The theme shows a countdown to the drop time on the home page and on each product in the drop. The Add to cart button stays locked ("Not yet") until that time, then unlocks without a reload.</li>
+<li>The app stores the drop time in a shop metafield (<code>merch_drop.drop_at</code>) and schedules the drop's products to appear on the Online Store at that time. Its countdown block can be added to any Online Store 2.0 theme.</li>
+<li>The locked button alone does not stop someone who calls Shopify's cart API directly. That is why the app schedules publishing by default: before the drop time the products are not on the store at all.</li>
+</ul>
+<h2>What this preview is, and what it is not</h2>
+<ul>
+<li>It renders the theme's own Liquid files with LiquidJS and the invented products. Only the Liquid objects, filters and tags this theme uses are implemented.</li>
+<li>The cart is kept in your browser (localStorage). The buttons in the yellow bar move the drop time for your browser only, so you can watch the button unlock.</li>
+<li>The preview shows the drop products before the drop with the button locked. On the store, with scheduled publishing, those products are hidden until the drop time.</li>
+<li>Not run yet: the theme and app on a Shopify development store, and the app's calls to the Admin API on a real store. The app's tests replace the API with fakes.</li>
+</ul>
+<p><a class="button" href="index.html">Open the store preview</a> <a class="button" href="app-block.html">See the app block</a></p>
+</section>
+</main>
+</body>
+</html>

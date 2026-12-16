@@ -1,0 +1,6 @@
+.merch-drop-block { border: 2px solid var(--merch-drop-accent, #e8572a); border-radius: 12px; padding: 14px 18px; margin: 12px 0; }
+.merch-drop-block__heading { margin: 0 0 4px; font-weight: 700; }
+.merch-drop-block__label { margin: 0; text-transform: uppercase; letter-spacing: .06em; font-size: .85em; }
+.merch-drop-block__time { margin: 2px 0 0; font-size: 1.8em; font-weight: 800; font-variant-numeric: tabular-nums; }
+.merch-drop-block[data-drop-state="live"] { background: var(--merch-drop-accent, #e8572a); color: #fff; }
+.merch-drop-block[data-drop-state="live"] .merch-drop-block__time { display: none; }
