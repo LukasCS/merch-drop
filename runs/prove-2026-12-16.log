@@ -1,0 +1,7 @@
+PASS  invented products: README says 6, measured 6
+PASS  products in the drop (tag drop): README says 4, measured 4
+PASS  sold-out sizes: README says 1, measured 1
+PASS  theme files, Theme Check with no problems: README says 41, measured 41
+PASS  app tests passing: README says 19, measured 19
+PASS  preview pages rendered: README says 15, measured 15
+PASS  browser checks of the preview: README says 14 of 14, measured 14 of 14

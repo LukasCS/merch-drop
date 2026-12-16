@@ -1,0 +1,77 @@
+{
+ "date": "2026-12-16T18:17:50.963Z",
+ "passed": 14,
+ "total": 14,
+ "results": [
+  {
+   "name": "all 15 rendered pages load with the preview bar, no script errors and no missing files",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "home page counts down to the drop",
+   "ok": true,
+   "detail": "Drops in 1d 02h 05m 05s"
+  },
+  {
+   "name": "countdown moves every second",
+   "ok": true,
+   "detail": "1d 02h 05m 05s -> 1d 02h 05m 02s"
+  },
+  {
+   "name": "home page shows 4 drop products and 2 always-in-stock products",
+   "ok": true,
+   "detail": "6 cards, 4 drop badges"
+  },
+  {
+   "name": "before the drop the Add to cart button is locked",
+   "ok": true,
+   "detail": "Not yet"
+  },
+  {
+   "name": "submitting the locked form adds nothing",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "at the drop time the button unlocks without a reload",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "at the drop time the countdown says the drop is live",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "adding size M puts 1 item in the cart and shows a note",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the cart page lists Comet Tail Tee (M) at $28.00",
+   "ok": true,
+   "detail": "Comet Tail Tee (M) $28.00 $28.00 | Subtotal: $28.00"
+  },
+  {
+   "name": "the sold-out XL hoodie cannot be picked",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "a product outside the drop can be bought before the drop",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "preview button \"Drop in 1 minute\" locks the product, and it unlocks a minute later",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "the app block counts down, then switches to live",
+   "ok": true,
+   "detail": "1d 02h 05m 05s"
+  }
+ ]
+}

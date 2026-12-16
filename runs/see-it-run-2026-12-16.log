@@ -1,0 +1,28 @@
+PASS  Theme Check: no problems in the theme  (41 files)
+PASS  Theme Check: no problems in the app's countdown block
+PASS  Shopify CLI packages the theme  (48 files in Merch Drop-1.0.0.zip)
+PASS  Shopify CLI builds the app (theme app extension bundled)
+PASS  theme and app extension ship the same drop.js
+PASS  app tests pass (Admin API and Shopify CLI faked)  (19 passed)
+PASS  preview pages render from the theme with LiquidJS  (rendered 15 pages into site/)
+PASS  no missing translations in the rendered pages
+      PASS  all 15 rendered pages load with the preview bar, no script errors and no missing files
+      PASS  home page counts down to the drop  (Drops in 1d 02h 05m 05s)
+      PASS  countdown moves every second  (1d 02h 05m 05s -> 1d 02h 05m 02s)
+      PASS  home page shows 4 drop products and 2 always-in-stock products  (6 cards, 4 drop badges)
+      PASS  before the drop the Add to cart button is locked  (Not yet)
+      PASS  submitting the locked form adds nothing
+      PASS  at the drop time the button unlocks without a reload
+      PASS  at the drop time the countdown says the drop is live
+      PASS  adding size M puts 1 item in the cart and shows a note
+      PASS  the cart page lists Comet Tail Tee (M) at $28.00  (Comet Tail Tee (M) $28.00 $28.00 | Subtotal: $28.00)
+      PASS  the sold-out XL hoodie cannot be picked
+      PASS  a product outside the drop can be bought before the drop
+      PASS  preview button "Drop in 1 minute" locks the product, and it unlocks a minute later
+      PASS  the app block counts down, then switches to live  (1d 02h 05m 05s)
+PASS  browser checks of the preview pass in Chromium  (14 of 14 preview checks passed)
+PASS  no attribution or co-author lines in any file
+PASS  no e-mail address in the files but the commit author's
+PASS  every commit authored and committed by LukasCS <212008074+LukasCS@users.noreply.github.com>  (5 commits)
+PASS  no attribution lines in commit messages
+13 of 13 checks passed
