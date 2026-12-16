@@ -8,6 +8,36 @@ import subprocess
 import sys
 from pathlib import Path
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = Path(__file__).resolve().parent.parent
 README_CLAIMS = {
     "products": 6,
@@ -44,8 +74,8 @@ def main():
     claim("theme files, Theme Check with no problems", README_CLAIMS["theme_files_no_problems"], files if clean else f"{files} files, not clean")
 
     tests = run("npm", "test", "--silent", cwd=ROOT / "app").stdout
-    m = re.search(r"# pass (\d+)", tests)
-    f = re.search(r"# fail (\d+)", tests)
+    m = re.search(r"(?:#|\u2139) pass (\d+)", tests)
+    f = re.search(r"(?:#|\u2139) fail (\d+)", tests)
     claim("app tests passing", README_CLAIMS["app_tests"], int(m.group(1)) if m and f and f.group(1) == "0" else tests[-200:])
 
     render = run("node", "tools/render_store.mjs").stdout

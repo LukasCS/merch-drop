@@ -5,9 +5,10 @@
 import fs from 'node:fs';
 import http from 'node:http';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { chromium } from 'playwright';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = path.join(ROOT, 'site');
 const DROP = Date.parse('2027-01-15T17:00:00Z');
 const BEFORE = DROP - ((26 * 60 + 5) * 60 + 7) * 1000; // 1 day 2 hours 5 minutes 7 seconds before

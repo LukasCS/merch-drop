@@ -19,6 +19,36 @@ import sys
 import zipfile
 from pathlib import Path
 
+# Windows: npm and npx are .cmd files that subprocess finds only by full path, and program
+# output is UTF-8 while Python reads it as the Windows code page by default.
+if sys.platform == "win32":
+    import shutil as _shutil
+    _subprocess_run = subprocess.run
+    _subprocess_popen = subprocess.Popen
+
+    def _win_args(cmd, kw):
+        if isinstance(cmd, (list, tuple)) and cmd and not kw.get("shell"):
+            found = _shutil.which(str(cmd[0]))
+            if found:
+                cmd = [found, *cmd[1:]]
+        if kw.get("text") or kw.get("universal_newlines"):
+            kw.setdefault("encoding", "utf-8")
+            kw.setdefault("errors", "replace")
+        return cmd, kw
+
+    def _run(cmd, *args, **kw):
+        cmd, kw = _win_args(cmd, kw)
+        return _subprocess_run(cmd, *args, **kw)
+
+    class _Popen(_subprocess_popen):
+        def __init__(self, cmd, *args, **kw):
+            cmd, kw = _win_args(cmd, kw)
+            super().__init__(cmd, *args, **kw)
+
+    subprocess.run = _run
+    subprocess.Popen = _Popen
+
+
 ROOT = Path(__file__).resolve().parent.parent
 AUTHOR = "LukasCS <212008074+LukasCS@users.noreply.github.com>"
 SKIP_DIRS = {"node_modules", ".git", "dist", "__pycache__", ".shopify", "test-results"}
@@ -94,8 +124,8 @@ def main():
           filecmp.cmp(ROOT / "theme/assets/drop.js", ROOT / "app/extensions/drop-countdown/assets/drop.js", shallow=False))
 
     tests = run("npm", "test", "--silent", cwd=ROOT / "app")
-    passed = re.search(r"# pass (\d+)", tests.stdout)
-    failed = re.search(r"# fail (\d+)", tests.stdout)
+    passed = re.search(r"(?:#|\u2139) pass (\d+)", tests.stdout)
+    failed = re.search(r"(?:#|\u2139) fail (\d+)", tests.stdout)
     check("app tests pass (Admin API and Shopify CLI faked)", tests.returncode == 0 and failed and failed.group(1) == "0",
           f"{passed.group(1) if passed else '?'} passed")
 

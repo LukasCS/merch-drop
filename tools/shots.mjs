@@ -2,10 +2,10 @@
 //   node tools/shots.mjs   writes shots/merch-drop-1..4.png
 import fs from 'node:fs';
 import path from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { chromium } from 'playwright';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DROP = Date.parse('2027-01-15T17:00:00Z');
 const BEFORE = DROP - ((26 * 60 + 5) * 60 + 7) * 1000;
 const url = (f) => pathToFileURL(path.join(ROOT, 'site', f)).href;

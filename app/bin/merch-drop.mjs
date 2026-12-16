@@ -8,9 +8,10 @@
 // from the app folder, which needs the app installed on the store (run `shopify app dev` once).
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { cliTransport, seedProducts, setDrop, tokenTransport } from '../lib/admin.mjs';
 
-const here = path.dirname(new URL(import.meta.url).pathname);
+const here = path.dirname(fileURLToPath(import.meta.url));
 const args = process.argv.slice(2);
 const command = args[0];
 const opt = (name) => { const i = args.indexOf(`--${name}`); return i > 0 ? args[i + 1] : undefined; };

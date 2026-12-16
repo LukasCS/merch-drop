@@ -5,9 +5,10 @@
 //   node tools/render_store.mjs            writes site/*.html, site/assets/, site/images/, site/preview/catalog.js
 import fs from 'node:fs';
 import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Liquid } from 'liquidjs';
 
-const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const THEME = path.join(ROOT, 'theme');
 const EXT = path.join(ROOT, 'app', 'extensions', 'drop-countdown');
 const SITE = path.join(ROOT, 'site');
@@ -242,7 +243,7 @@ export async function build() {
   return written;
 }
 
-if (process.argv[1] === new URL(import.meta.url).pathname) {
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const written = await build();
   console.log(`rendered ${written.length} pages into site/: ${written.join(', ')}`);
 }

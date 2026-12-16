@@ -1,6 +1,7 @@
 // The two ways the app reaches a store, with the network and the Shopify CLI replaced by fakes.
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import path from 'node:path';
 import { AdminError, QUERIES, cliTransport, tokenTransport } from '../lib/admin.mjs';
 
 test('token transport posts to the Admin GraphQL endpoint of the pinned API version with the token header', async () => {
@@ -42,7 +43,7 @@ test('CLI transport runs shopify app execute with the store, query and variables
   assert.ok(args.includes('--json') && args.includes('--no-input'));
   assert.ok(!flag('--query').includes('#graphql'));
   assert.deepEqual(JSON.parse(flag('--variables')), { productQuery: 'tag:drop' });
-  assert.equal(opts.cwd, '/work/merch-drop');
+  assert.equal(opts.cwd, path.resolve('/work/merch-drop/app', '..'));
 });
 
 test('CLI transport also accepts output without a data wrapper, and reports a failed run', async () => {
