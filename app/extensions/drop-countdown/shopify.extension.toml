@@ -1,0 +1,6 @@
+api_version = "2026-10"
+
+[[extensions]]
+name = "Drop countdown"
+handle = "drop-countdown"
+type = "theme"

@@ -1,0 +1,23 @@
+# Merch Drop: a countdown block for any Online Store 2.0 theme, and a command that sets the drop time and
+# schedules the drop's products to appear on the Online Store at that time.
+#
+# client_id and application_url are placeholders: on the laptop, `shopify app config link` (signed in to the
+# Shopify Partners account) creates the app in the Partner Dashboard and writes the real values here.
+client_id = "00000000000000000000000000000000"
+name = "Merch Drop"
+application_url = "https://lukascs.github.io/merch-drop/"
+embedded = false
+
+[access_scopes]
+# Products for the seed command and the drop tag; publications to schedule the drop on the Online Store.
+scopes = "write_products,read_publications,write_publications"
+
+[auth]
+redirect_urls = ["https://lukascs.github.io/merch-drop/"]
+
+[webhooks]
+api_version = "2026-10"
+
+[build]
+automatically_update_urls_on_dev = false
+include_config_on_deploy = true

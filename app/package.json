@@ -1,0 +1,11 @@
+{
+  "name": "merch-drop-app",
+  "private": true,
+  "type": "module",
+  "description": "The Merch Drop app: a theme app extension (countdown block) and a command for the drop time.",
+  "scripts": {
+    "test": "node --test \"test/*.test.mjs\"",
+    "dev": "shopify app dev",
+    "deploy": "shopify app deploy"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "countdown": {
+    "not_set": "Drop date coming soon",
+    "units": "d,h,m,s"
+  }
+}

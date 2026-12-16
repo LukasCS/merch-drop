@@ -1,0 +1,39 @@
+{%- comment -%}
+  App block: a countdown to the drop time that the Merch Drop app stores in the shop metafield
+  merch_drop.drop_at. Works in any Online Store 2.0 theme; assets/drop.js updates it every second.
+{%- endcomment -%}
+{%- assign drop_at = shop.metafields.merch_drop.drop_at.value | date: '%s' -%}
+<div
+  class="merch-drop-block"
+  style="--merch-drop-accent: {{ block.settings.accent }};"
+  data-drop-countdown
+  data-drop-at="{{ drop_at }}"
+  data-text-before="{{ block.settings.before_text | escape }}"
+  data-text-live="{{ block.settings.live_text | escape }}"
+  data-text-unset="{{ 'countdown.not_set' | t | escape }}"
+  data-units="{{ 'countdown.units' | t }}"
+  {{ block.shopify_attributes }}
+>
+  {%- if block.settings.heading != blank -%}
+    <p class="merch-drop-block__heading">{{ block.settings.heading | escape }}</p>
+  {%- endif -%}
+  <p class="merch-drop-block__label" data-drop-label>
+    {%- if drop_at != blank -%}{{ block.settings.before_text | escape }}{%- else -%}{{ 'countdown.not_set' | t }}{%- endif -%}
+  </p>
+  <p class="merch-drop-block__time" data-drop-time></p>
+</div>
+
+{% schema %}
+{
+  "name": "Drop countdown",
+  "target": "section",
+  "javascript": "drop.js",
+  "stylesheet": "countdown.css",
+  "settings": [
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Tour merch 2027" },
+    { "type": "text", "id": "before_text", "label": "Text before the drop", "default": "Drops in" },
+    { "type": "text", "id": "live_text", "label": "Text once it is live", "default": "The drop is live" },
+    { "type": "color", "id": "accent", "label": "Accent color", "default": "#e8572a" }
+  ]
+}
+{% endschema %}
