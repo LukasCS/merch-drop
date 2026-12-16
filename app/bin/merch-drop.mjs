@@ -30,6 +30,9 @@ if (command === 'seed') {
   const done = await seedProducts(request, catalog);
   console.log(`products: ${done.products.join(', ')}`);
   console.log(`collections: ${done.collections.join(', ')}`);
+  console.log(`published on the Online Store: ${done.published.join(', ')}`);
+  console.log(`in the drop, not published yet (run set-drop to schedule them): ${done.waiting.join(', ')}`);
+  console.log('Stock levels are not set by this command: set them in the admin (the XL Night Shift Hoodie stays at 0).');
   console.log('Pictures are not uploaded by this command: add data/images/*.png to each product in the admin.');
 } else {
   const at = opt('at') ?? fail('--at is required, e.g. --at 2027-01-15T17:00:00Z');

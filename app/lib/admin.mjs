@@ -49,9 +49,13 @@ export const QUERIES = {
         userErrors { field message code }
       }
     }`,
+  publications: `#graphql
+    query MerchDropPublications {
+      publications(first: 20) { nodes { id name } }
+    }`,
   collectionByHandle: `#graphql
     query MerchDropCollection($handle: String!) {
-      collectionByHandle(handle: $handle) { id }
+      collectionByHandle(handle: $handle) { id handle }
     }`,
   collectionCreate: `#graphql
     mutation MerchDropCollectionCreate($input: CollectionInput!) {
@@ -107,22 +111,41 @@ export function productSetInput(product, vendor) {
   return { identifier: { handle: product.handle }, input };
 }
 
-/** Creates or updates the invented products and their tag-based collections. Returns what it did. */
-export async function seedProducts(request, catalog) {
-  const done = { products: [], collections: [] };
+/**
+ * Creates or updates the invented products and their tag-based collections, and publishes the collections and the
+ * products outside the drop on the Online Store. Products in the drop (tag `dropTag`) stay unpublished: set-drop
+ * schedules them for the drop time. Returns what it did.
+ */
+export async function seedProducts(request, catalog, { dropTag = 'drop' } = {}) {
+  const done = { products: [], collections: [], published: [], waiting: [] };
+  const pubs = await request(QUERIES.publications, {});
+  const store = pubs.publications.nodes.find((p) => p.name === 'Online Store');
+  if (!store) throw new AdminError('the store has no Online Store sales channel');
+  const publish = async (id, what) => {
+    const on = await request(QUERIES.publish, { id, input: [{ publicationId: store.id }] });
+    failOn(on.publishablePublish.userErrors, `publishablePublish ${what}`);
+    done.published.push(what);
+  };
   for (const product of catalog.products) {
     const data = await request(QUERIES.productSet, productSetInput(product, catalog.vendor));
     failOn(data.productSet.userErrors, `productSet ${product.handle}`);
-    done.products.push(data.productSet.product.handle);
+    done.products.push(product.handle);
+    if (product.tags.includes(dropTag)) done.waiting.push(product.handle);
+    else await publish(data.productSet.product.id, product.handle);
   }
   for (const c of catalog.collections) {
     const found = await request(QUERIES.collectionByHandle, { handle: c.handle });
-    if (found.collectionByHandle) { done.collections.push(`${c.handle} (already there)`); continue; }
-    const data = await request(QUERIES.collectionCreate, {
-      input: { handle: c.handle, title: c.title, ruleSet: { appliedDisjunctively: false, rules: [c.rule] } },
-    });
-    failOn(data.collectionCreate.userErrors, `collectionCreate ${c.handle}`);
-    done.collections.push(c.handle);
+    let id = found.collectionByHandle?.id;
+    if (id) done.collections.push(`${c.handle} (already there)`);
+    else {
+      const data = await request(QUERIES.collectionCreate, {
+        input: { handle: c.handle, title: c.title, ruleSet: { appliedDisjunctively: false, rules: [c.rule] } },
+      });
+      failOn(data.collectionCreate.userErrors, `collectionCreate ${c.handle}`);
+      id = data.collectionCreate.collection.id;
+      done.collections.push(c.handle);
+    }
+    await publish(id, `collection ${c.handle}`);
   }
   return done;
 }

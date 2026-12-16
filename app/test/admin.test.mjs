@@ -21,6 +21,7 @@ function fakeStore(overrides = {}) {
     MerchDropUnpublish: () => ({ publishableUnpublish: { userErrors: [] } }),
     MerchDropSchedule: () => ({ publishablePublish: { userErrors: [] } }),
     MerchDropProduct: (v) => ({ productSet: { product: { id: 'gid://shopify/Product/1', handle: v.identifier.handle }, userErrors: [] } }),
+    MerchDropPublications: () => ({ publications: { nodes: [{ id: 'gid://shopify/Publication/7', name: 'Online Store' }] } }),
     MerchDropCollection: () => ({ collectionByHandle: null }),
     MerchDropCollectionCreate: (v) => ({ collectionCreate: { collection: { id: 'gid://shopify/Collection/1', handle: v.input.handle }, userErrors: [] } }),
     ...overrides,
@@ -103,13 +104,18 @@ test('productSetInput: sized product gets one variant per size, single product g
   assert.equal(pin.input.vendor, 'Ninefold Comet');
 });
 
-test('seed creates every invented product and skips a collection that is already there', async () => {
+test('seed creates every invented product, publishes the rest, and leaves the drop products for set-drop', async () => {
   const { calls, request } = fakeStore({
-    MerchDropCollection: (v) => ({ collectionByHandle: v.handle === 'drop' ? { id: 'gid://shopify/Collection/5' } : null }),
+    MerchDropCollection: (v) => ({ collectionByHandle: v.handle === 'drop' ? { id: 'gid://shopify/Collection/5', handle: 'drop' } : null }),
   });
   const done = await seedProducts(request, catalog);
   assert.equal(done.products.length, catalog.products.length);
   assert.deepEqual(done.collections, ['drop (already there)', 'always-in-stock']);
+  assert.deepEqual(done.waiting, ['comet-tail-tee', 'night-shift-hoodie', 'orbit-cap', 'tour-poster-2027']);
+  assert.deepEqual(done.published, ['sticker-pack', 'ninefold-pin', 'collection drop', 'collection always-in-stock']);
+  const publishes = calls.filter((c) => c.name === 'MerchDropSchedule');
+  assert.ok(publishes.every((c) => c.variables.input[0].publicationId === 'gid://shopify/Publication/7' && !('publishDate' in c.variables.input[0])));
+  assert.equal(publishes[2].variables.id, 'gid://shopify/Collection/5');
   const create = calls.find((c) => c.name === 'MerchDropCollectionCreate');
   assert.deepEqual(create.variables.input.ruleSet, { appliedDisjunctively: false, rules: [{ column: 'TAG', relation: 'EQUALS', condition: 'always' }] });
 });
