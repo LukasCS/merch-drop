@@ -1,0 +1,21 @@
+  {
+    slug: 'merch-drop',
+    row: 85,
+    skill: 'Shopify',
+    name: 'Merch Drop',
+    tagline: 'A Shopify theme and app for a timed merch drop: a countdown, a locked Add to cart button, and products scheduled to appear at the drop time.',
+    summary: [
+      'The theme counts down to the drop time and keeps Add to cart locked until then, unlocking it without a reload. The app stores the drop time in a shop metafield and schedules the drop products on the Online Store, and adds a countdown block for any Online Store 2.0 theme.',
+      'The band and its six products are invented. The preview renders the theme\'s own Liquid files with LiquidJS and says so on every page; the run on a Shopify development store has not been done yet.',
+    ],
+    kinds: ['tool'],
+    stack: ['Liquid', 'Shopify CLI', 'Shopify Admin GraphQL API', 'JavaScript', 'LiquidJS', 'Playwright', 'Python', 'GitHub Actions'],
+    live: { url: 'https://lukascs.github.io/merch-drop/', label: 'Try the store preview (not the Shopify store)', embed: true },
+    checks: ['see_it_run.py: Theme Check on the theme and the app block, theme package, app build, 19 app tests, 15 preview pages, 14 browser checks, commit authors; 13 of 13 checks.', 'prove.py: every README number measured again.'],
+    shots: [
+      { file: 'merch-drop-1', alt: 'Preview home page: Tour merch 2027 with a countdown of 1 day 2 hours to the drop, and the four drop products.' },
+      { file: 'merch-drop-2', alt: 'Comet Tail Tee before the drop: the countdown and a grey, locked button that says Not yet.' },
+      { file: 'merch-drop-3', alt: 'Comet Tail Tee at the drop time: The drop is live, size M added, and the cart count at 1.' },
+      { file: 'merch-drop-4', alt: 'The app\'s Drop countdown block rendered with its default settings.' },
+    ],
+  },
